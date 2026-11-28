@@ -24,7 +24,7 @@ set -euo pipefail
 # imports has to be exported by the RTC archive's aosl as well, so Signaling on its own is
 # unaffected.
 #
-# RTM 2.3.0 pairs 1.3.5 and the RTC 4.7.0 archive carries 1.3.16, so the versions disagree again.
+# RTM 2.3.1 pairs 1.3.5 and the RTC 4.7.0 archive carries 1.3.16, so the versions disagree again.
 # Even when they agree, "same version" is not "same bytes" for two separately published builds, and
 # byte identity is what the check below and tests/Net.Agora.Mac.PackageTests are about. So this
 # script reads AgoraVideoMacVersion: it needs the archive the RTC packages ship aosl from, not a
@@ -33,8 +33,8 @@ set -euo pipefail
 #
 # Usage:
 #   ./build/fetch-signaling.sh              # the versions pinned in Directory.Build.props
-#   ./build/fetch-signaling.sh 2.3.0        # an explicit RTM version, pinned RTC version
-#   ./build/fetch-signaling.sh 2.3.0 4.7.0  # both explicit
+#   ./build/fetch-signaling.sh 2.3.1        # an explicit RTM version, pinned RTC version
+#   ./build/fetch-signaling.sh 2.3.1 4.7.0  # both explicit
 #
 # Check what is actually published before bumping the RTM pin (the Package.swift is the source of
 # truth for the RTM release's own aosl pairing, which this script deliberately does not follow):
@@ -90,7 +90,7 @@ sha256_of() {
 # by the zip's base name), and unzip it into $2.
 fetch_xcframework() {
     artifact="$1"       # e.g. AgoraRtmKit
-    version="$2"        # e.g. 2.3.0
+    version="$2"        # e.g. 2.3.1
     into="$3"
     key="$artifact.xcframework_$version"
 
