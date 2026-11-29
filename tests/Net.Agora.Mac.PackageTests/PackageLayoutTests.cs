@@ -145,7 +145,7 @@ public class PackageLayoutTests
         // Android and iOS bindings shipped the same bug through their own mechanisms; on Android
         // it reached a device before anyone saw it.
         //
-        // RTM 2.3.0 pairs 1.3.5 and the RTC 4.7.0 archive carries 1.3.16. The newer aosl exports
+        // RTM 2.3.1 pairs 1.3.5 and the RTC 4.7.0 archive carries 1.3.16. The newer aosl exports
         // what RTM imports, so that mismatch is harmless, but this test stays: the bundle still
         // keeps one copy, and only one archive can make the two packages agree on which.
         //
