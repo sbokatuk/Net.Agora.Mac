@@ -35,7 +35,7 @@ jobs:
     name: publish beta to nuget.org
     needs: [version, build]
     runs-on: ubuntu-latest
-    if: github.event.pull_request.head.repo.full_name == github.repository
+    if: github.event.pull_request.head.repo.full_name == github.repository && !contains(github.event.pull_request.title, '[skip beta]')
     environment: nuget.org
     permissions:
       contents: read
