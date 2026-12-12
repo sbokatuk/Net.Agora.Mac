@@ -50,6 +50,11 @@
     <AgoraDevicePackageVersion Condition=" '$(AgoraDevicePackageVersion)' == '' ">$(VersionPrefix)</AgoraDevicePackageVersion>
   </PropertyGroup>
 
+  <!-- dotnet/runtime#139072: use the last correctly signed runtime for this SDK's arm64 host tests. -->
+  <ItemGroup Condition="'$(NETCoreSdkVersion)' == '10.0.405' and '$(TargetFramework)' == 'net10.0-macos26.0' and ('$(RuntimeIdentifier)' == 'osx-arm64' or ('$(RuntimeIdentifier)' == '' and '$(NETCoreSdkRuntimeIdentifier)' == 'osx-arm64'))">
+    <FrameworkReference Update="Microsoft.NETCore.App" RuntimeFrameworkVersion="10.0.15" />
+  </ItemGroup>
+
   <ItemGroup>
     <!--
       Exact version, in brackets — a bare version is a *minimum* to NuGet, so a build missing from
