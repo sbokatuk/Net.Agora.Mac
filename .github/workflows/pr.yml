@@ -35,7 +35,7 @@ jobs:
     name: publish beta to nuget.org
     needs: [version, build]
     runs-on: ubuntu-latest
-    if: github.event.pull_request.head.repo.full_name == github.repository
+    if: github.event.pull_request.head.repo.full_name == github.repository && !contains(github.event.pull_request.title, '[skip beta]')
     environment: nuget.org
     permissions:
       contents: read
@@ -63,6 +63,7 @@ jobs:
           dotnet nuget push "artifacts/*.nupkg" \
             --source https://api.nuget.org/v3/index.json \
             --api-key "${{ steps.nuget-login.outputs.NUGET_API_KEY }}" \
+            --timeout 2700 \
             --skip-duplicate
 
       - uses: actions/checkout@v4
